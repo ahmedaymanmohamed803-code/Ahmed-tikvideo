@@ -1,0 +1,1389 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ahmed tikvideo" />
+  <link id="dynamicManifestLink" rel="manifest" href="" />
+  <title>Ahmed tikvideo — تحميل الفيديوهات بدون علامة مائية وتحديد الجودة</title>
+  <!-- خطوط عربية عصرية من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            },
+            accent: {
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* خلفية شبكية خفيفة ولمسات ضوئية ناعمة */
+    .bg-grid {
+      background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .glass-panel {
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.35); }
+      50% { box-shadow: 0 0 24px 4px rgba(20, 184, 166, 0.25); }
+    }
+
+    .glow-btn {
+      animation: pulseGlow 3s infinite;
+    }
+
+    /* تخصيص شريط التمرير للكود البرمجي */
+    pre::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    pre::-webkit-scrollbar-track {
+      background: #0f172a;
+      border-radius: 8px;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body class="bg-grid min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-30 glass-panel border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- شعار المنصة SVG لـ Ahmed tikvideo -->
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 via-indigo-500 to-accent-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Ahmed tikvideo</h1>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent-500/15 text-accent-400 border border-accent-500/30">
+              PWA جاهز للتثبيت
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Ahmed tikvideo — استخراج الجودات المتعددة وخيارات المسار الخام بدون علامة مائية</p>
+        </div>
+      </div>
+
+      <!-- أزرار التثبيت والتبديل الإعلاني والتنقل -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="installPwaBtn" type="button" onclick="handleInstallPwa()"
+          class="px-3.5 py-2 rounded-xl bg-gradient-to-l from-accent-500 to-teal-600 hover:from-accent-400 hover:to-teal-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
+          </svg>
+          <span id="installPwaBtnText">تثبيت التطبيق</span>
+        </button>
+
+        <button id="adModeToggleBtn" type="button" onclick="toggleAdMode()"
+          class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 text-xs font-bold transition flex items-center gap-1.5"
+          title="التبديل بين عرض أماكن الإعلانات التجريبية ووضع الأكواد الحقيقية">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="adModeLabel">إعلانات: وضع توضيحي</span>
+        </button>
+
+        <nav class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+          <button id="tabDownloaderBtn" type="button" onclick="switchTab('downloader')"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-brand-600 text-white shadow">
+            أداة التحميل
+          </button>
+          <button id="tabBackendBtn" type="button" onclick="switchTab('backend')"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-1.5">
+            <span>الخادم والإعلانات</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- بانر إعلاني علوي (Header Leaderboard) -->
+  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4">
+    <div id="adSlotHeader" class="ad-slot-container glass-panel rounded-2xl p-3 border border-slate-800/90 flex items-center justify-center min-h-[76px]"></div>
+  </div>
+
+  <!-- منطقة الإشعارات المخصصة (بديل آمن عن alert) -->
+  <div id="toastContainer" class="fixed bottom-5 left-5 right-5 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 max-w-md pointer-events-none"></div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- تبويب أداة التحميل -->
+    <section id="downloaderSection" class="space-y-8">
+
+      <!-- مقدمة وصندوق إدخال الرابط -->
+      <div class="glass-panel rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-64 h-64 bg-brand-600/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-accent-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto text-center mb-7">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-brand-500/15 text-brand-300 border border-brand-500/30 mb-3">
+            <svg class="w-4 h-4 text-accent-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            دعم اختيار الجودة من 480p حتى 1080p وملفات الصوت MP3
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-snug mb-2.5">
+            مرحباً بك في <span class="text-transparent bg-clip-text bg-gradient-to-l from-accent-400 to-brand-400">Ahmed tikvideo</span> لتحميل الفيديوهات بدون علامة مائية
+          </h2>
+          <p class="text-sm sm:text-base text-slate-400 font-tajawal">
+            الصق رابط الفيديو في Ahmed tikvideo أو جرّب أحد الروابط الجاهزة لمعاينة استخراج الجودات ومحاكاة التحميل الفوري.
+          </p>
+        </div>
+
+        <!-- نموذج إدخال الرابط -->
+        <form id="urlForm" onsubmit="handleFetchQualities(event)" class="relative z-10 max-w-4xl mx-auto">
+          <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3 bg-slate-950/90 p-2.5 rounded-2xl border border-slate-700/80 focus-within:border-brand-500 transition-colors">
+            <div class="flex-1 flex items-center gap-2.5 px-2">
+              <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+              </svg>
+              <input
+                id="videoUrlInput"
+                type="url"
+                dir="ltr"
+                placeholder="https://www.tiktok.com/@creator/video/739182736152..."
+                class="w-full bg-transparent text-left text-sm sm:text-base text-white placeholder-slate-500 focus:outline-none py-2"
+                required
+              />
+              <button
+                type="button"
+                id="pasteBtn"
+                onclick="handlePasteUrl()"
+                class="shrink-0 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-1.5 border border-slate-700"
+                title="لصق الرابط من الحافظة"
+              >
+                <svg class="w-4 h-4 text-accent-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+                <span>لصق</span>
+              </button>
+              <button
+                type="button"
+                id="clearBtn"
+                onclick="clearUrlInput()"
+                class="hidden shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800/70 transition"
+                title="مسح الرابط"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <button
+              type="submit"
+              id="fetchBtn"
+              class="glow-btn shrink-0 px-6 py-3.5 rounded-xl bg-gradient-to-l from-brand-600 to-indigo-500 hover:from-brand-500 hover:to-indigo-400 text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2"
+            >
+              <svg id="fetchIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <span id="fetchBtnText">جلب الجودات</span>
+            </button>
+          </div>
+
+          <!-- رسالة خطأ في حال إدخال رابط غير صالح -->
+          <div id="errorBox" class="hidden mt-3 p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs sm:text-sm flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="errorText">يرجى إدخال رابط صحيح يبدأ بـ http:// أو https://</span>
+          </div>
+
+          <!-- روابط تجريبية سريعة -->
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
+            <span>روابط تجربة سريعة:</span>
+            <button type="button" onclick="useSampleUrl('tiktok')"
+              class="px-3 py-1.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-pink-500"></span>
+              <span>مقطع TikTok تجريبي</span>
+            </button>
+            <button type="button" onclick="useSampleUrl('video')"
+              class="px-3 py-1.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-brand-400"></span>
+              <span>فيديو تعليمي عالي الدقة</span>
+            </button>
+            <button type="button" onclick="useSampleUrl('podcast')"
+              class="px-3 py-1.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-accent-400"></span>
+              <span>حلقة بودكاست / صوت</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- بانر إعلاني وسط الصفحة بين البحث وبطاقة النتيجة -->
+      <div id="adSlotMiddle" class="ad-slot-container glass-panel rounded-2xl p-3.5 border border-slate-800/90 flex items-center justify-center min-h-[84px]"></div>
+
+      <!-- حالة التحميل (Skeleton / Spinner) -->
+      <div id="loadingState" class="hidden glass-panel rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row items-center gap-6 animate-pulse">
+          <div class="w-full sm:w-64 h-40 rounded-2xl bg-slate-800 shrink-0"></div>
+          <div class="flex-1 w-full space-y-4">
+            <div class="h-4 w-32 bg-slate-800 rounded-full"></div>
+            <div class="h-6 w-3/4 bg-slate-800 rounded-xl"></div>
+            <div class="h-4 w-1/2 bg-slate-800 rounded-xl"></div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="h-12 bg-slate-800 rounded-xl"></div>
+              <div class="h-12 bg-slate-800 rounded-xl"></div>
+              <div class="h-12 bg-slate-800 rounded-xl"></div>
+              <div class="h-12 bg-slate-800 rounded-xl"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 flex items-center justify-center gap-2.5 text-sm text-brand-300 font-semibold">
+          <svg class="w-5 h-5 animate-spin text-accent-400" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+          </svg>
+          <span id="loadingStepText">جاري تحليل الرابط وفحص المسارات المتاحة...</span>
+        </div>
+      </div>
+
+      <!-- بطاقة النتيجة والجودات -->
+      <div id="resultSection" class="hidden space-y-6">
+        <div class="glass-panel rounded-3xl p-5 sm:p-7 shadow-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- معاينة الفيديو المصغرة (Canvas / SVG) -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950 aspect-video shadow-lg">
+                <canvas id="thumbnailCanvas" class="w-full h-full block"></canvas>
+                <!-- شارة المدة -->
+                <span id="videoDurationBadge" class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/85 text-white text-xs font-bold border border-white/10">
+                  01:42
+                </span>
+                <!-- شارة حالة العلامة المائية -->
+                <span id="canvasWatermarkBadge" class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-accent-500/90 text-slate-950 text-xs font-extrabold shadow">
+                  بدون علامة مائية
+                </span>
+              </div>
+
+              <!-- مفتاح تبديل خيار بدون علامة مائية -->
+              <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-bold text-white flex items-center gap-1.5">
+                    <span>وضع المسار الخام (بدون علامة مائية)</span>
+                  </div>
+                  <p id="watermarkHint" class="text-xs text-slate-400 mt-0.5">
+                    يُفضّل اختيار النسخة الخام إن توفرت على المصدر دون إعادة ترميز.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  id="watermarkToggleBtn"
+                  role="switch"
+                  aria-checked="true"
+                  onclick="toggleNoWatermark()"
+                  class="relative inline-flex h-7 w-13 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out bg-accent-500 p-0.5"
+                >
+                  <span id="watermarkKnob" class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow transition duration-200 ease-in-out translate-x-0"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- تفاصيل الفيديو وقائمة الجودات -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="platformBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-500/15 text-brand-300 border border-brand-500/30">
+                    TikTok
+                  </span>
+                  <span id="sourceHostText" dir="ltr" class="text-xs text-slate-400 truncate max-w-xs sm:max-w-md">
+                    example.com
+                  </span>
+                </div>
+                <h3 id="videoTitleText" class="text-xl sm:text-2xl font-extrabold text-white leading-snug">
+                  عنوان الفيديو المستخرج
+                </h3>
+                <p id="videoAuthorText" class="text-xs sm:text-sm text-slate-400">
+                  القناة / المنشئ: @creator_official • تم الفحص بنجاح
+                </p>
+              </div>
+
+              <!-- جدول / بطاقات الجودات والصيغ -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-sm font-bold text-slate-200">اختر الجودة والصيغة المناسبة:</h4>
+                  <span class="text-xs text-slate-400">ملفات MP4 و MP3</span>
+                </div>
+
+                <div id="formatsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <!-- يتم توليد خيارات الجودة ديناميكياً بواسطة JavaScript -->
+                </div>
+              </div>
+
+              <!-- بانر إعلاني متوسط بين خيارات الجودة والتحميل -->
+              <div id="adSlotBetweenFormatsAndDownload" class="ad-slot-container rounded-2xl bg-slate-900/85 border border-slate-800 p-3 flex items-center justify-center min-h-[76px]"></div>
+
+              <!-- شريط تقدم التحميل عند الضغط على أحد الجودات -->
+              <div id="downloadProgressBox" class="hidden p-4 rounded-2xl bg-slate-950/90 border border-brand-500/40 space-y-3">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+                  <span id="downloadStatusLabel" class="text-brand-300">جاري تجهيز الملف...</span>
+                  <span id="downloadPercentLabel" class="text-accent-400">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div id="downloadProgressBar" class="h-full bg-gradient-to-l from-accent-400 to-brand-500 rounded-full transition-all duration-200 w-0"></div>
+                </div>
+                <!-- مساحة إعلانية داخل شاشة انتظار التحميل -->
+                <div id="adSlotInterstitial" class="ad-slot-container rounded-xl bg-slate-900/90 border border-slate-800 p-2.5 flex items-center justify-center min-h-[72px]"></div>
+                <p id="downloadSubNote" class="text-xs text-slate-400">
+                  في البيئة التجريبية يتم إنشاء ملف عينة فوري لتجربة التحميل؛ وفي الإنتاج يُعاد توجيهك لرابط الخادم المباشر.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- بطاقات المزايا والتوضيح الهندسي -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 pt-2">
+        <div class="glass-panel rounded-2xl p-5 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-accent-500/15 text-accent-400 flex items-center justify-center font-bold">01</div>
+          <h3 class="font-bold text-white text-base">تحديد الجودة والصوت بدقة</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-tajawal">
+            مقارنة واضحة بين الجودات المتاحة مثل 1080p و720p و480p أو استخراج الصوت بصيغة MP3 مع تقدير حجم الملف قبل التحميل.
+          </p>
+        </div>
+        <div class="glass-panel rounded-2xl p-5 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-brand-500/15 text-brand-400 flex items-center justify-center font-bold">02</div>
+          <h3 class="font-bold text-white text-base">حقيقة "بدون علامة مائية"</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-tajawal">
+            عند توفر مسار فيديو خام على المصدر يمكن جلبه مباشرة، أما العلامات المدمجة داخل الفيديو الأصلي فتتطلب معالجة عبر FFmpeg.
+          </p>
+        </div>
+        <div class="glass-panel rounded-2xl p-5 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center font-bold">03</div>
+          <h3 class="font-bold text-white text-base">جاهز للربط مع yt-dlp و FastAPI</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-tajawal">
+            الواجهة مصممة لاستقبال استجابة JSON قياسية تحتوي على العنوان، المدة، وقائمة الصيغ من خادم Python الخلفي.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- تبويب كيفية ربط الخادم الحقيقي (Backend) -->
+    <section id="backendSection" class="hidden space-y-6">
+      <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+          <div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-accent-500/15 text-accent-400 border border-accent-500/30">
+              معمارية الخادم الخلفي
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">
+              كيفية ربط الموقع بخادم حقيقي (Python + FastAPI + yt-dlp)
+            </h2>
+            <p class="text-sm text-slate-400 mt-1 font-tajawal">
+              المتصفح وحده لا يستطيع استخراج روابط البث من أغلب المنصات بسبب قيود الحماية وCORS، لذا نستخدم خادماً وسيطاً.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="copyBackendCode()"
+            class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copyCodeBtnText">نسخ كود الخادم</span>
+          </button>
+        </div>
+
+        <!-- خطوات التشغيل -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1.5">
+            <div class="font-bold text-accent-400">1. تثبيت الحزم والأدوات</div>
+            <code dir="ltr" class="block bg-slate-950 p-2.5 rounded-lg text-slate-200 text-xs overflow-x-auto">
+              pip install fastapi uvicorn yt-dlp
+            </code>
+            <p class="text-slate-400 text-xs">وتأكد من تثبيت <span class="text-slate-200">FFmpeg</span> على النظام لدمج الصوت والفيديو.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1.5">
+            <div class="font-bold text-brand-400">2. تشغيل خادم API</div>
+            <code dir="ltr" class="block bg-slate-950 p-2.5 rounded-lg text-slate-200 text-xs overflow-x-auto">
+              uvicorn main:app --reload --port 8000
+            </code>
+            <p class="text-slate-400 text-xs">يستقبل الرابط عبر <span dir="ltr" class="text-slate-200">POST /api/extract</span> ويعيد الجودات.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1.5">
+            <div class="font-bold text-purple-400">3. ربط الواجهة الأمامية</div>
+            <code dir="ltr" class="block bg-slate-950 p-2.5 rounded-lg text-slate-200 text-xs overflow-x-auto">
+              fetch("http://localhost:8000/api/extract")
+            </code>
+            <p class="text-slate-400 text-xs">استبدل دالة المحاكاة في الواجهة بطلب <span class="text-slate-200">fetch</span> حقيقي إلى خادمك.</p>
+          </div>
+        </div>
+
+        <!-- كود Python FastAPI + yt-dlp -->
+        <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
+          <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <span dir="ltr" class="font-mono text-slate-300">main.py (FastAPI + yt-dlp)</span>
+            <span>Python 3.10+</span>
+          </div>
+          <pre id="pythonCodeBlock" dir="ltr" class="p-4 sm:p-5 text-xs sm:text-sm text-slate-200 font-mono overflow-x-auto leading-relaxed">from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, HttpUrl
+import yt_dlp
+
+app = FastAPI(title="Smart Video Downloader API")
+
+# السماح للواجهة الأمامية بالاتصال بالخادم
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # في الإنتاج حدد دومين موقعك فقط
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+class ExtractRequest(BaseModel):
+    url: HttpUrl
+
+@app.post("/api/extract")
+def extract_video_info(payload: ExtractRequest):
+    ydl_opts = {
+        "quiet": True,
+        "no_warnings": True,
+        "noplaylist": True,
+    }
+    try:
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            info = ydl.extract_info(str(payload.url), download=False)
+
+        formats_out = []
+        for f in info.get("formats", []):
+            # تصفية الصيغ التي تحتوي على رابط مباشر
+            if not f.get("url"):
+                continue
+            ext = f.get("ext", "mp4")
+            height = f.get("height")
+            vcodec = f.get("vcodec", "none")
+            acodec = f.get("acodec", "none")
+            filesize = f.get("filesize") or f.get("filesize_approx") or 0
+
+            if vcodec != "none" and height:
+                label = f"{height}p ({ext.upper()})"
+                formats_out.append({
+                    "format_id": f.get("format_id"),
+                    "quality": f"{height}p",
+                    "ext": ext,
+                    "has_audio": acodec != "none",
+                    "filesize_bytes": filesize,
+                    "url": f.get("url"),
+                })
+            elif vcodec == "none" and acodec != "none":
+                abr = f.get("abr") or 128
+                formats_out.append({
+                    "format_id": f.get("format_id"),
+                    "quality": f"صوت فقط ({int(abr)}kbps)",
+                    "ext": ext,
+                    "has_audio": True,
+                    "filesize_bytes": filesize,
+                    "url": f.get("url"),
+                })
+
+        return {
+            "title": info.get("title", "فيديو بدون عنوان"),
+            "duration": info.get("duration", 0),
+            "platform": info.get("extractor_key", "Unknown"),
+            "thumbnail": info.get("thumbnail"),
+            "formats": formats_out[:12],
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"تعذر استخراج بيانات الرابط: {str(exc)}")
+</pre>
+        </div>
+
+        <!-- تنويه مهم حول الاستخدام -->
+        <div class="p-4 rounded-2xl bg-amber-950/40 border border-amber-500/30 text-amber-200 text-xs sm:text-sm leading-relaxed">
+          <strong class="font-bold text-amber-300">ملاحظة تقنية وقانونية:</strong>
+          التزم بحقوق الملكية الفكرية وشروط استخدام المنصات المستهدفة، وفعّل قيود معدل الطلبات (Rate Limiting) وحماية الروابط قبل نشر الخادم للعامة حتى لا يتعرض السيرفر للإجهاد أو الحظر.
+        </div>
+
+        <!-- دليل سريع لتثبيت PWA على Chrome وإدارة الإعلانات -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+            <h3 class="text-base font-extrabold text-accent-400">تثبيت التطبيق كتطبيق ويب (PWA) على Chrome</h3>
+            <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside font-tajawal">
+              <li>افتح الموقع عبر متصفح Chrome على الحاسوب أو الجوال (يُفضّل اتصال HTTPS أو localhost).</li>
+              <li>اضغط على زر <strong>«تثبيت التطبيق»</strong> في الشريط العلوي أو أيقونة التثبيت في شريط العنوان.</li>
+              <li>سيعمل التطبيق في نافذة مستقلة (<code dir="ltr">standalone</code>) مع أيقونة على الشاشة الرئيسية.</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+            <h3 class="text-base font-extrabold text-brand-400">تخصيص مواضع الإعلانات (Ad Slots)</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-tajawal">
+              يحتوي الملف على 4 مواضع جاهزة (<code dir="ltr">header</code>، <code dir="ltr">middle</code>، <code dir="ltr">interstitial</code>، <code dir="ltr">footer</code>) ويتم حفظ وضع العرض (<code dir="ltr">Demo</code> / <code dir="ltr">Live</code>) تلقائياً في <code dir="ltr">localStorage</code>.
+            </p>
+          </div>
+        </div>
+
+        <!-- دليل رفع الموقع ليستقر التثبيت من Chrome وتعمل الإعلانات الحقيقية -->
+        <div class="p-5 rounded-2xl bg-slate-900/90 border border-brand-500/30 space-y-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-accent-400"></span>
+            <span>رفع الموقع ليستقر التثبيت من Chrome وتعمل الإعلانات الحقيقية</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-300 font-tajawal">
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+              <div class="font-bold text-accent-400">1. استضافة HTTPS مستقرة</div>
+              <p>ارفع ملف الواجهة على استضافة تدعم شهادة SSL/HTTPS (مثل Nginx / Cloudflare Pages / VPS) لأن Chrome يتطلب سياقاً آمناً لـ Service Worker وPWA.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+              <div class="font-bold text-brand-400">2. ربط دومين حقيقي للإعلانات</div>
+              <p>شبكات الإعلانات (مثل Google AdSense) تتحقق من امتلاك الدومين ومحتواه وتوفّر ملف <code dir="ltr">ads.txt</code> في جذر الموقع قبل تفعيل الإعلانات الحقيقية.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+              <div class="font-bold text-amber-300">3. فصل أو عكس مسار الـ API</div>
+              <p>شغّل خادم Python خلف Reverse Proxy مثل Nginx على مسار <code dir="ltr">/api/</code> مع تقييد <code dir="ltr">allow_origins</code> على دومينك فقط.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة الإعلان البيني المؤقت قبل بدء التحميل النهائي (Pre-Download Interstitial Modal) -->
+  <div id="interstitialModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="interstitialTitle">
+    <div class="glass-panel w-full max-w-lg rounded-3xl p-5 sm:p-6 border border-slate-700/80 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            إعلان قبل التحميل النهائي
+          </span>
+          <h3 id="interstitialTitle" class="text-base sm:text-lg font-extrabold text-white mt-1">
+            جاري تجهيز رابط التحميل المباشر...
+          </h3>
+        </div>
+        <div id="interstitialCountdownBadge" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-extrabold text-accent-400 shrink-0">
+          3 ثوانٍ
+        </div>
+      </div>
+
+      <!-- حاوية الإعلان البيني -->
+      <div id="adSlotInterstitial" class="ad-slot-container rounded-2xl bg-slate-900/95 border border-slate-800 p-4 flex items-center justify-center min-h-[120px]"></div>
+
+      <p class="text-xs text-slate-400 font-tajawal">
+        يمكنك انتظار انتهاء العداد التنازلي أو الضغط على «تخطي الآن» لبدء التنزيل فوراً.
+      </p>
+
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button id="skipInterstitialBtn" type="button" onclick="completeInterstitialAndDownload()"
+          class="px-4 py-2.5 rounded-xl bg-gradient-to-l from-brand-600 to-accent-600 hover:from-brand-500 hover:to-accent-500 text-white font-bold text-xs sm:text-sm shadow transition">
+          تخطي الآن وبدء التحميل
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- بانر إعلاني سفلي قبل الفوتر -->
+  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-5">
+    <div id="adSlotFooter" class="ad-slot-container glass-panel rounded-2xl p-3 border border-slate-800/90 flex items-center justify-center min-h-[76px]"></div>
+  </div>
+
+  <!-- تذييل الصفحة -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/60 py-5 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>Ahmed tikvideo — واجهة تفاعلية لاختيار الجودة وإدارة التحميل</span>
+      <span>متوافق مع جميع الشاشات • RTL</span>
+    </div>
+  </footer>
+
+  <script>
+    const ADS_MODE_STORAGE_KEY = "ahmed_tikvideo_live_ads_mode";
+
+    // قراءة وضع الإعلانات المحفوظ مسبقاً في localStorage بأمان لـ Ahmed tikvideo
+    function loadSavedAdsMode() {
+      try {
+        const saved = window.localStorage.getItem(ADS_MODE_STORAGE_KEY);
+        return saved === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // حفظ وضع الإعلانات في localStorage بأمان
+    function saveAdsMode(isLive) {
+      try {
+        window.localStorage.setItem(ADS_MODE_STORAGE_KEY, String(Boolean(isLive)));
+      } catch (e) {
+        // تجاهل خطأ التخزين في حال منع التخزين المحلي
+      }
+    }
+
+    // حالة التطبيق العامة
+    const appState = {
+      currentData: null,
+      noWatermark: true,
+      isDownloading: false,
+      deferredInstallPrompt: null,
+      liveAdsMode: loadSavedAdsMode(),
+      pendingDownloadFormatId: null,
+      interstitialTimerId: null
+    };
+
+    // إعدادات المواضع الإعلانية الأربعة (Header, Middle, Interstitial, Footer) لـ Ahmed tikvideo
+    const adSlotsConfig = {
+      adSlotHeader: {
+        placementName: "بانر علوي رئيسي — Ahmed tikvideo (Header 728x90)",
+        sizeHint: "728×90 / متجاوب",
+        sampleTitle: "إعلان مميز — استضافة سحابية سريعة لخوادم الفيديو (VPS)",
+        sampleCta: "اكتشف العروض",
+        liveHtml: `<div class="w-full py-2 px-4 rounded-xl bg-slate-900/95 border border-brand-500/30 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200">
+          <span class="font-bold text-accent-400">[Ahmed tikvideo AdSense / Custom Slot: HEADER_BANNER]</span>
+          <span dir="ltr" class="text-slate-400">data-ad-slot="1000000001"</span>
+        </div>`
+      },
+      adSlotMiddle: {
+        placementName: "بانر متوسط بين الجودة والتحميل — Ahmed tikvideo",
+        sizeHint: "متجاوب مع العرض الكامل",
+        sampleTitle: "أدوات مونتاج ومعالجة صوتية عالية السرعة للمبدعين",
+        sampleCta: "جرّب الآن",
+        liveHtml: `<div class="w-full py-2.5 px-4 rounded-xl bg-slate-900/95 border border-accent-500/30 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200">
+          <span class="font-bold text-brand-400">[Ahmed tikvideo AdSense / Custom Slot: MIDDLE_BANNER]</span>
+          <span dir="ltr" class="text-slate-400">data-ad-slot="1000000002"</span>
+        </div>`
+      },
+      adSlotInterstitial: {
+        placementName: "إعلان بيني قبل التحميل النهائي — Ahmed tikvideo",
+        sizeHint: "مربع / بانر داخل نافذة التحضير",
+        sampleTitle: "مساحة إعلانية تظهر لفترة قصيرة قبل بدء تنزيل الملف النهائي",
+        sampleCta: "المزيد",
+        liveHtml: `<div class="w-full py-3 px-4 rounded-xl bg-slate-950 border border-amber-500/30 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200">
+          <span class="font-bold text-amber-300">[Ahmed tikvideo AdSense / Custom Slot: INTERSTITIAL_MODAL]</span>
+          <span dir="ltr" class="text-slate-400">data-ad-slot="1000000003"</span>
+        </div>`
+      },
+      adSlotFooter: {
+        placementName: "بانر سفلي — Ahmed tikvideo (Footer Banner)",
+        sizeHint: "728×90 / متجاوب",
+        sampleTitle: "حلول نسخ احتياطي وتخزين ملفات للمشاريع الرقمية",
+        sampleCta: "تعرّف أكثر",
+        liveHtml: `<div class="w-full py-2 px-4 rounded-xl bg-slate-900/95 border border-purple-500/30 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200">
+          <span class="font-bold text-purple-300">[Ahmed tikvideo AdSense / Custom Slot: FOOTER_BANNER]</span>
+          <span dir="ltr" class="text-slate-400">data-ad-slot="1000000004"</span>
+        </div>`
+      }
+    };
+
+    // مزامنة حاوية الإعلان المتوسطة بين خيارات الجودة والتحميل مع إعدادات الإعلان المتوسط
+    function syncAdModeLabel() {
+      const label = document.getElementById("adModeLabel");
+      if (label) {
+        label.textContent = appState.liveAdsMode ? "إعلانات: وضع كود حقيقي" : "إعلانات: وضع توضيحي";
+      }
+    }
+
+    // رسم جميع المواضع الإعلانية حسب الوضع المختار (توضيحي أو كود حقيقي)
+    function renderAdSlots() {
+      syncAdModeLabel();
+      Object.entries(adSlotsConfig).forEach(([slotId, cfg]) => {
+        const container = document.getElementById(slotId);
+        if (!container) return;
+
+        if (appState.liveAdsMode) {
+          container.innerHTML = cfg.liveHtml;
+        } else {
+          container.innerHTML = `
+            <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-2.5 px-2">
+              <div class="flex items-center gap-2.5 text-center sm:text-right">
+                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0">
+                  إعلان • ${cfg.sizeHint}
+                </span>
+                <div>
+                  <div class="text-xs font-bold text-slate-200">${cfg.placementName}</div>
+                  <div class="text-[11px] text-slate-400 font-tajawal">${cfg.sampleTitle}</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-lg bg-slate-800 text-brand-300 border border-slate-700 shrink-0">
+                ${cfg.sampleCta}
+              </span>
+            </div>
+          `;
+        }
+      });
+
+      // مزامنة الموضع المتوسط الإضافي بين بطاقات الجودة ومنطقة التحميل
+      const betweenSlot = document.getElementById("adSlotBetweenFormatsAndDownload");
+      const midCfg = adSlotsConfig.adSlotMiddle;
+      if (betweenSlot && midCfg) {
+        if (appState.liveAdsMode) {
+          betweenSlot.innerHTML = midCfg.liveHtml;
+        } else {
+          betweenSlot.innerHTML = `
+            <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-2 px-2">
+              <div class="flex items-center gap-2 text-center sm:text-right">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-brand-500/20 text-brand-300 border border-brand-500/30 shrink-0">
+                  إعلان • متجاوب
+                </span>
+                <span class="text-xs font-semibold text-slate-300 font-tajawal">${midCfg.sampleTitle}</span>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-lg bg-slate-800 text-accent-400 border border-slate-700 shrink-0">
+                ${midCfg.sampleCta}
+              </span>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // التبديل بين وضع العرض التوضيحي للإعلانات ووضع الأكواد الحقيقية وحفظه في localStorage
+    function toggleAdMode() {
+      appState.liveAdsMode = !appState.liveAdsMode;
+      saveAdsMode(appState.liveAdsMode);
+      renderAdSlots();
+      showToast(
+        appState.liveAdsMode
+          ? "تم التفعيل إلى وضع كود الإعلانات الحقيقي (تم الحفظ)"
+          : "تم الرجوع إلى وضع العرض التوضيحي للإعلانات (تم الحفظ)",
+        "info"
+      );
+    }
+
+    // عينات بيانات واقعية للاختبار الفوري
+    const samplePresets = {
+      tiktok: {
+        url: "https://www.tiktok.com/@tech_arabic/video/7419283746510293",
+        platform: "TikTok",
+        badgeClass: "bg-pink-500/15 text-pink-300 border-pink-500/30",
+        title: "شرح سريع لدمج الفيديو والصوت بأعلى جودة عبر FFmpeg",
+        author: "@tech_arabic",
+        duration: "00:58",
+        accentColor: "#ec4899",
+        secondaryColor: "#6366f1"
+      },
+      video: {
+        url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        platform: "YouTube / HD Stream",
+        badgeClass: "bg-brand-500/15 text-brand-300 border-brand-500/30",
+        title: "أساسيات بناء واجهات برمجية سريعة وعالية الاعتمادية",
+        author: "أكاديمية البرمجة الحديثة",
+        duration: "12:34",
+        accentColor: "#6366f1",
+        secondaryColor: "#14b8a6"
+      },
+      podcast: {
+        url: "https://soundcloud.com/arabic-tech-talk/episode-48-backend-scaling",
+        platform: "Audio / Podcast",
+        badgeClass: "bg-accent-500/15 text-accent-400 border-accent-500/30",
+        title: "الحلقة 48: كيف تصمم نظاماً يتحمل آلاف الطلبات المتزامنة؟",
+        author: "بودكاست تقنية وبناء",
+        duration: "38:15",
+        accentColor: "#14b8a6",
+        secondaryColor: "#818cf8"
+      }
+    };
+
+    // التبديل بين تبويب أداة التحميل وربط الخادم
+    function switchTab(tabName) {
+      const downloaderSec = document.getElementById("downloaderSection");
+      const backendSec = document.getElementById("backendSection");
+      const tabDownBtn = document.getElementById("tabDownloaderBtn");
+      const tabBackBtn = document.getElementById("tabBackendBtn");
+
+      if (tabName === "downloader") {
+        downloaderSec.classList.remove("hidden");
+        backendSec.classList.add("hidden");
+        tabDownBtn.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-brand-600 text-white shadow";
+        tabBackBtn.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-1.5";
+      } else {
+        downloaderSec.classList.add("hidden");
+        backendSec.classList.remove("hidden");
+        tabBackBtn.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-brand-600 text-white shadow flex items-center gap-1.5";
+        tabDownBtn.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white hover:bg-slate-800";
+      }
+    }
+
+    // إظهار إشعار منبثق أنيق
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+
+      const styles = {
+        success: "bg-emerald-950/95 border-emerald-500/50 text-emerald-200",
+        error: "bg-rose-950/95 border-rose-500/50 text-rose-200",
+        info: "bg-slate-900/95 border-brand-500/50 text-slate-100"
+      };
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // لصق الرابط من الحافظة بأمان
+    async function handlePasteUrl() {
+      const input = document.getElementById("videoUrlInput");
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text && text.trim()) {
+            input.value = text.trim();
+            updateClearButton();
+            hideError();
+            showToast("تم لصق الرابط من الحافظة", "success");
+            return;
+          }
+        }
+        input.focus();
+        showToast("اضغط Ctrl+V أو Cmd+V للصق الرابط مباشرة", "info");
+      } catch (err) {
+        input.focus();
+        showToast("تعذر الوصول للحافظة تلقائياً، يمكنك لصق الرابط يدوياً", "info");
+      }
+    }
+
+    // مسح حقل الرابط
+    function clearUrlInput() {
+      const input = document.getElementById("videoUrlInput");
+      input.value = "";
+      updateClearButton();
+      hideError();
+      input.focus();
+    }
+
+    function updateClearButton() {
+      const input = document.getElementById("videoUrlInput");
+      const clearBtn = document.getElementById("clearBtn");
+      if (input.value.trim().length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("videoUrlInput").addEventListener("input", () => {
+      updateClearButton();
+      hideError();
+    });
+
+    // تعبئة رابط تجريبي وتشغيل الجلب فوراً
+    function useSampleUrl(presetKey) {
+      const preset = samplePresets[presetKey];
+      if (!preset) return;
+      const input = document.getElementById("videoUrlInput");
+      input.value = preset.url;
+      updateClearButton();
+      hideError();
+      startExtractionFlow(preset.url, preset);
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("errorBox");
+      const text = document.getElementById("errorText");
+      text.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    function hideError() {
+      document.getElementById("errorBox").classList.add("hidden");
+    }
+
+    // التحقق من صحة الرابط عند إرسال النموذج
+    function handleFetchQualities(event) {
+      event.preventDefault();
+      const rawUrl = document.getElementById("videoUrlInput").value.trim();
+
+      if (!rawUrl) {
+        showError("يرجى لصق أو كتابة رابط الفيديو أولاً.");
+        return;
+      }
+
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(rawUrl);
+        if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+          throw new Error("Invalid protocol");
+        }
+      } catch (e) {
+        showError("الرابط غير صالح. تأكد من كتابته بشكل صحيح مثل: https://example.com/video/123");
+        return;
+      }
+
+      hideError();
+      startExtractionFlow(parsedUrl.toString(), null);
+    }
+
+    // محاكاة خطوات استخراج البيانات والجودات
+    function startExtractionFlow(urlString, presetObj) {
+      const loadingState = document.getElementById("loadingState");
+      const resultSection = document.getElementById("resultSection");
+      const fetchBtn = document.getElementById("fetchBtn");
+      const fetchBtnText = document.getElementById("fetchBtnText");
+      const loadingStepText = document.getElementById("loadingStepText");
+
+      resultSection.classList.add("hidden");
+      loadingState.classList.remove("hidden");
+      fetchBtn.disabled = true;
+      fetchBtnText.textContent = "جاري الفحص...";
+
+      const steps = [
+        "جاري التحقق من الرابط والاتصال بالمصدر...",
+        "استخراج الصيغ والجودات المتاحة (MP4 / MP3)...",
+        "فحص المسار الخام وخيارات العلامة المائية..."
+      ];
+
+      loadingStepText.textContent = steps[0];
+      setTimeout(() => {
+        if (loadingStepText) loadingStepText.textContent = steps[1];
+      }, 450);
+      setTimeout(() => {
+        if (loadingStepText) loadingStepText.textContent = steps[2];
+      }, 900);
+
+      setTimeout(() => {
+        try {
+          const builtData = buildExtractedResult(urlString, presetObj);
+          appState.currentData = builtData;
+          renderResultCard(builtData);
+
+          loadingState.classList.add("hidden");
+          resultSection.classList.remove("hidden");
+          resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          showToast("تم استخراج الجودات بنجاح", "success");
+        } catch (err) {
+          loadingState.classList.add("hidden");
+          showError("حدث خطأ أثناء معالجة الرابط. حاول مرة أخرى.");
+        } finally {
+          fetchBtn.disabled = false;
+          fetchBtnText.textContent = "جلب الجودات";
+        }
+      }, 1300);
+    }
+
+    // بناء كائن النتيجة بناءً على الرابط المدخل أو العينة
+    function buildExtractedResult(urlString, presetObj) {
+      const parsed = new URL(urlString);
+      const hostname = parsed.hostname.replace(/^www\./, "");
+
+      let platform = "منصة ويب عامة";
+      let badgeClass = "bg-indigo-500/15 text-indigo-300 border-indigo-500/30";
+      let accentColor = "#6366f1";
+      let secondaryColor = "#14b8a6";
+      let title = `مقطع فيديو مستخرج من ${hostname}`;
+      let author = `@creator_${hostname.split(".")[0] || "user"}`;
+      let duration = "02:18";
+
+      if (presetObj) {
+        platform = presetObj.platform;
+        badgeClass = presetObj.badgeClass;
+        accentColor = presetObj.accentColor;
+        secondaryColor = presetObj.secondaryColor;
+        title = presetObj.title;
+        author = presetObj.author;
+        duration = presetObj.duration;
+      } else if (hostname.includes("tiktok")) {
+        platform = "TikTok";
+        badgeClass = "bg-pink-500/15 text-pink-300 border-pink-500/30";
+        accentColor = "#ec4899";
+        secondaryColor = "#2dd4bf";
+        title = "مقطع قصير عالي الدقة من TikTok جاهز للتحميل";
+        author = "@tiktok_creator";
+        duration = "00:46";
+      } else if (hostname.includes("youtube") || hostname.includes("youtu.be")) {
+        platform = "YouTube";
+        badgeClass = "bg-rose-500/15 text-rose-300 border-rose-500/30";
+        accentColor = "#f43f5e";
+        secondaryColor = "#6366f1";
+        title = "فيديو عالي الجودة مع مسارات صوت متعددة";
+        author = "قناة المحتوى الرقمي";
+        duration = "08:25";
+      } else if (hostname.includes("instagram")) {
+        platform = "Instagram Reels";
+        badgeClass = "bg-purple-500/15 text-purple-300 border-purple-500/30";
+        accentColor = "#a855f7";
+        secondaryColor = "#ec4899";
+        title = "مقطع Reels بدقة عالية وصوت واضح";
+        author = "@reels_studio";
+        duration = "01:05";
+      }
+
+      const formats = [
+        {
+          id: "1080p-mp4",
+          label: "1080p Full HD",
+          ext: "MP4",
+          type: "video",
+          badge: "الأعلى جودة",
+          sizeClean: "48.6 MB",
+          sizeWatermarked: "51.2 MB",
+          note: "فيديو + صوت مدمج (H.264 / AAC)"
+        },
+        {
+          id: "720p-mp4",
+          label: "720p HD",
+          ext: "MP4",
+          type: "video",
+          badge: "موصى به",
+          sizeClean: "24.3 MB",
+          sizeWatermarked: "25.8 MB",
+          note: "توازن ممتاز بين الحجم والوضوح"
+        },
+        {
+          id: "480p-mp4",
+          label: "480p SD",
+          ext: "MP4",
+          type: "video",
+          badge: "توفير البيانات",
+          sizeClean: "11.4 MB",
+          sizeWatermarked: "12.0 MB",
+          note: "مناسب للاتصال البطيء والمشاهدة السريعة"
+        },
+        {
+          id: "audio-320",
+          label: "صوت فقط 320kbps",
+          ext: "MP3",
+          type: "audio",
+          badge: "ملف صوتي",
+          sizeClean: "6.8 MB",
+          sizeWatermarked: "6.8 MB",
+          note: "استخراج المسار الصوتي بجودة عالية"
+        }
+      ];
+
+      return {
+        url: urlString,
+        hostname,
+        platform,
+        badgeClass,
+        title,
+        author,
+        duration,
+        accentColor,
+        secondaryColor,
+        formats
+      };
+    }
+
+    // رسم معاينة مصغرة متجاوبة على Canvas
+    function renderThumbnailCanvas(data) {
+      const canvas = document.getElementById("thumbnailCanvas");
+      const parent = canvas.parentElement;
+      const rect = parent.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const width = Math.max(rect.width || 480, 300);
+      const height = Math.max(rect.height || 270, 170);
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      // خلفية متدرجة داكنة
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(0.55, "#1e1b4b");
+      grad.addColorStop(1, "#090d16");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      // دوائر ضوئية فنية
+      ctx.save();
+      ctx.globalAlpha = 0.28;
+      ctx.fillStyle = data.accentColor;
+      ctx.beginPath();
+      ctx.arc(width * 0.22, height * 0.28, Math.min(width, height) * 0.34, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = data.secondaryColor;
+      ctx.beginPath();
+      ctx.arc(width * 0.8, height * 0.72, Math.min(width, height) * 0.38, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // أيقونة تشغيل وسط المعاينة
+      const centerX = width / 2;
+      const centerY = height / 2;
+      const radius = Math.min(width, height) * 0.14;
+
+      ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+      ctx.stroke();
+
+      // مثلث التشغيل
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      const triSize = radius * 0.42;
+      ctx.moveTo(centerX - triSize * 0.35, centerY - triSize * 0.65);
+      ctx.lineTo(centerX - triSize * 0.35, centerY + triSize * 0.65);
+      ctx.lineTo(centerX + triSize * 0.85, centerY);
+      ctx.closePath();
+      ctx.fill();
+
+      // اسم المنصة في أسفل اليمين داخل المعاينة
+      ctx.fillStyle = "rgba(248, 250, 252, 0.85)";
+      ctx.font = "bold 13px Cairo, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(data.platform, width - 14, height - 14);
+    }
+
+    // عرض بطاقة النتيجة والجودات
+    function renderResultCard(data) {
+      document.getElementById("platformBadge").className = `px-3 py-1 rounded-full text-xs font-bold border ${data.badgeClass}`;
+      document.getElementById("platformBadge").textContent = data.platform;
+      document.getElementById("sourceHostText").textContent = data.url;
+      document.getElementById("videoTitleText").textContent = data.title;
+      document.getElementById("videoAuthorText").textContent = `المنشئ: ${data.author} • المصدر: ${data.hostname}`;
+      document.getElementById("videoDurationBadge").textContent = data.duration;
+      document.getElementById("downloadProgressBox").classList.add("hidden");
+
+      syncWatermarkUI();
+      renderThumbnailCanvas(data);
+      renderFormatsGrid();
+    }
+
+    // تبديل خيار "بدون علامة مائية"
+    function toggleNoWatermark() {
+      appState.noWatermark = !appState.noWatermark;
+      syncWatermarkUI();
+      if (appState.currentData) {
+        renderFormatsGrid();
+      }
+      showToast(
+        appState.noWatermark
+          ? "تم تفعيل وضع المسار الخام (بدون علامة مائية)"
+          : "تم التبديل إلى النسخة القياسية / المدمجة",
+        "info"
+      );
+    }
+
+    function syncWatermarkUI() {
+      const toggleBtn = document.getElementById("watermarkToggleBtn");
+      const knob = document.getElementById("watermarkKnob");
+      const canvasBadge = document.getElementById("canvasWatermarkBadge");
+    // فتح نافذة الإعلان البيني المؤقت مع عداد ثوانٍ وزر تخطي قبل بدء التحميل النهائي
+    function triggerDownload(formatId) {
+      if (!appState.currentData) return;
+      const fmt = appState.currentData.formats.find((item) => item.id === formatId);
+      if (!fmt) return;
+
+      if (appState.isDownloading) {
+        showToast("يوجد تحميل قيد التجهيز حالياً، يرجى الانتظار لحظة", "info");
+        return;
+      }
+
+      appState.pendingDownloadFormatId = formatId;
+      openInterstitialModal(fmt);
+    }
+
+    function openInterstitialModal(fmt) {
+      const modal = document.getElementById("interstitialModal");
+      const badge = document.getElementById("interstitialCountdownBadge");
+      const titleEl = document.getElementById("interstitialTitle");
+      if (!modal || !badge) {
+        startActualDownload(fmt.id);
+        return;
+      }
+
+      if (appState.interstitialTimerId) {
+        clearInterval(appState.interstitialTimerId);
+        appState.interstitialTimerId = null;
+      }
+
+      renderAdSlots();
+      if (titleEl) {
+        titleEl.textContent = `جاري تجهيز ملف (${fmt.label} - ${fmt.ext})...`;
+      }
+
+      let remaining = 3;
+      badge.textContent = `${remaining} ثوانٍ`;
+      modal.classList.remove("hidden");
+
+      appState.interstitialTimerId = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          badge.textContent = remaining === 1 ? "ثانية واحدة" : `${remaining} ثوانٍ`;
+        } else {
+          badge.textContent = "جاهز";
+          completeInterstitialAndDownload();
+        }
+      }, 1000);
+    }
+
+    function completeInterstitialAndDownload() {
+      if (appState.interstitialTimerId) {
+        clearInterval(appState.interstitialTimerId);
+        appState.interstitialTimerId = null;
+          // إنشاء ملف نصي توضيحي كعينة تحميل حقيقية في المتصفح باسم Ahmed tikvideo
+          const modeText = appState.noWatermark ? "No Watermark (Raw Stream)" : "Standard Stream";
+          const reportContent = [
+            "Ahmed tikvideo - ملف تجربة التحميل",
+            "--------------------------------------------------",
+            `المنصة: Ahmed tikvideo`,
+            `العنوان: ${appState.currentData.title}`,
+            `الرابط الأصلي: ${appState.currentData.url}`,
+            `المنصة المصدر: ${appState.currentData.platform}`,
+            `الجودة والصيغة: ${fmt.label} (${fmt.ext})`,
+            `وضع العلامة المائية: ${modeText}`,
+            `الحجم التقديري: ${appState.noWatermark ? fmt.sizeClean : fmt.sizeWatermarked}`,
+            "",
+            "ملاحظة: عند ربط الخادم الخلفي (FastAPI + yt-dlp)، سيقوم الخادم بإرسال رابط البث المباشر أو دمج المسارات عبر FFmpeg."
+          ].join("\n");
+
+          const blob = new Blob([reportContent], { type: "text/plain;charset=utf-8" });
+          const blobUrl = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = blobUrl;
+          link.download = `ahmed_tikvideo_${fmt.id}_sample.txt`;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+
+          appState.isDownloading = false;
+          showToast(`تم تحميل ملف العينة من Ahmed tikvideo لصيغة ${fmt.label}`, "success");
+        } else {
+          percentLabel.textContent = `${progress}%`;
+          progressBar.style.width = `${progress}%`;
+        }
+      }, 180);
+    }
+
+    // تهيئة دعم PWA ديناميكياً باسم Ahmed tikvideo
+    function initPwaSupport() {
+      const manifestData = {
+        name: "Ahmed tikvideo",
+        short_name: "Ahmed tikvideo",
+        description: "تطبيق Ahmed tikvideo لتنزيل الفيديوهات بدون علامة مائية واختيار الجودة",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#090d16",
+        theme_color: "#4f46e5",
+        icons: []
+      };
+
+      try {
+        const manifestLink = document.getElementById("dynamicManifestLink");
+        if (manifestLink) {
+          const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
+          manifestLink.setAttribute("href", URL.createObjectURL(blob));
+        }
+      } catch (e) {
+        // تجاهل خطأ إنشاء Manifest في البيئات المقيدة
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        appState.deferredInstallPrompt = e;
+        const btnText = document.getElementById("installPwaBtnText");
+        if (btnText) btnText.textContent = "تثبيت Ahmed tikvideo";
+      });
+    }
+
+    async function handleInstallPwa() {
+      if (appState.deferredInstallPrompt) {
+        appState.deferredInstallPrompt.prompt();
+        const choice = await appState.deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          showToast("تم تثبيت تطبيق Ahmed tikvideo بنجاح", "success");
+        }
+        appState.deferredInstallPrompt = null;
+      } else {
+        showToast("يمكنك تثبيت Ahmed tikvideo من قائمة Chrome (تثبيت التطبيق / Install app)", "info");
+      }
+    }
+
+    // نسخ كود خادم FastAPI إلى الحافظة
+    function copyBackendCode() {
+      const codeText = document.getElementById("pythonCodeBlock").textContent;
+      const btnLabel = document.getElementById("copyCodeBtnText");
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = codeText;
+      tempArea.setAttribute("readonly", "");
+      tempArea.style.position = "absolute";
+      tempArea.style.left = "-9999px";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (e) {
+        copied = false;
+      }
+      tempArea.remove();
+
+      if (copied) {
+        btnLabel.textContent = "تم النسخ ✓";
+        showToast("تم نسخ كود خادم Python FastAPI بنجاح", "success");
+        setTimeout(() => {
+          btnLabel.textContent = "نسخ كود الخادم";
+        }, 2500);
+      } else {
+        showToast("تعذر النسخ التلقائي، يمكنك تحديد الكود ونسخه مباشرة", "info");
+      }
+    }
+
+    // إعادة رسم المعاينة عند تغيير حجم الشاشة لضمان الوضوح والتجاوب
+    window.addEventListener("resize", () => {
+      if (appState.currentData && !document.getElementById("resultSection").classList.contains("hidden")) {
+        renderThumbnailCanvas(appState.currentData);
+      }
+    });
+
+    // تشغيل تهيئة PWA ومواضع الإعلانات عند تحميل الصفحة
+    initPwaSupport();
+    renderAdSlots();
+  </script>
+</body>
+</html>
+```
